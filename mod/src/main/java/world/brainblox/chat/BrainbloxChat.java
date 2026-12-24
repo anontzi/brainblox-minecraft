@@ -41,7 +41,7 @@ import net.minecraft.world.phys.HitResult;
  */
 public class BrainbloxChat implements ClientModInitializer {
     static final URI CHAT = URI.create(System.getProperty("brainblox.chat", "http://localhost:8000/chat"));
-    static final String START = "curl -fsSL https://brainblox.world/mc.sh | bash";
+    static final String START = "node ~/brainblox/serve.mjs ~/brainblox/model.gguf (the first time: curl -fsSL https://brainblox.world/play.sh | bash)";
     static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();
     static final List<JsonObject> HISTORY = new ArrayList<>();
     static volatile boolean busy;
@@ -160,7 +160,7 @@ public class BrainbloxChat implements ClientModInitializer {
                     while (HISTORY.size() > 8) HISTORY.remove(0);
                 }
             } catch (ConnectException e) {
-                say(Component.literal("Brainblox is not running on this computer. Start it in a terminal with: " + START).withStyle(ChatFormatting.RED));
+                say(Component.literal("The AI is not running on this computer. Start it in a terminal: " + START).withStyle(ChatFormatting.RED));
             } catch (Exception e) {
                 say(Component.literal("Could not reach the AI: " + e.getClass().getSimpleName()).withStyle(ChatFormatting.RED));
             } finally {

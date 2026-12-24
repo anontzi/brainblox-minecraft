@@ -36,7 +36,9 @@ Then: open the launcher → **Brainblox** profile → Play → Singleplayer → 
 /ask what is this world?
 ```
 Look at any block and type `/tx` to get the Solana transaction that holds it.
-If the AI is not running, `/ask` tells you the command to start it.
+If the AI is not running, `/ask` tells you the command to start it. Everything works without the internet once it is
+installed: start the AI with `node ~/brainblox/serve.mjs ~/brainblox/model.gguf` (that is what `play.sh` runs after it
+has downloaded Brainblox and the model). Only `/tx`'s explorer link needs the internet.
 
 **By hand, without chat:** download `brainblox-lite-java.zip` from
 [Releases](https://github.com/anontzi/brainblox-minecraft/releases), unzip it into your `saves` folder
