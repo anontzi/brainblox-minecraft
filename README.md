@@ -111,6 +111,9 @@ hundreds of random bytes whether the block at that byte's place is the right one
 | `install.sh`, `install.ps1` | The one-command installers |
 | `world-template/icon.png` | The world's icon in the world list |
 | `docs/` | The player guide, how it works, release notes |
+| `CHANGELOG.md` | Points to the full changelog in the Brainblox repo |
+
+Every change, with a link to its commit: [Brainblox changelog](https://github.com/anontzi/brainblox/blob/main/CHANGELOG.md).
 
 ## License
 
