@@ -47,3 +47,9 @@ and checks the four blocks above the floor at each byte's place: the byte's bloc
 does this for 20,000 bytes. Then it starts a real Minecraft 1.21.4 server on the world, force-loads seven areas
 (chunk 1 and six random ones), and runs `execute if block` for random bytes in them: the top block of each column must be
 the byte's block and the block above it air. `tools/server_checks.py` writes these commands.
+
+## From a block back to its transaction
+
+The mod's `/tx` runs the layout backwards: from the block you look at to its byte number `k`, then to piece
+`k / 4096`, then to that piece's transaction in `brainblox/lite.txt` (the list Brainblox uploaded to Solana Edgenet,
+in piece order). It works offline; only the explorer link needs the internet.

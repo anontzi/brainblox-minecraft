@@ -27,6 +27,8 @@ jobs:
         with: { distribution: temurin, java-version: '21' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.14' }
+      - name: The mod's transaction list is for the same model file
+        run: sed -n 2p mod/src/main/resources/brainblox/lite.txt | grep -q " $MODEL_SHA256 "
       - run: gradle build --no-daemon
         working-directory: mod
       - uses: actions/upload-artifact@v4

@@ -34,6 +34,7 @@ Then: open the launcher → **Brainblox** profile → Play → Singleplayer → 
 ```
 /ask what is this world?
 ```
+Look at any block and type `/tx` to get the Solana transaction that holds it.
 If the AI is not running, `/ask` tells you the command to start it.
 
 **By hand, without chat:** download `brainblox-lite-java.zip` from
@@ -54,8 +55,10 @@ If the AI is not running, `/ask` tells you the command to start it.
 - **Mode:** creative, peaceful, always day, no mobs, so you can fly around the model. Outside the model the world is
   empty.
 
-The same file always gives the same world, block for block. The pieces of this file are stored on Solana Edgenet; see
-[Brainblox](https://github.com/anontzi/brainblox) for the transactions.
+The same file always gives the same world, block for block. The pieces of this file are stored on Solana Edgenet, one
+transaction per 4,096 bytes (first piece:
+[`a1e5a951…85f6`](https://explorer.solana.com/tx/a1e5a951fdf89263d9b96ff078c6ad9af411fdb20b49107fb408ac3f814185f6?cluster=edgenet));
+`/tx` in the mod links any block to its transaction.
 
 ## Brainblox Chat (the mod)
 
@@ -64,8 +67,11 @@ The same file always gives the same world, block for block. The pieces of this f
 | Command | What it does |
 |---|---|
 | `/ask <question>` | Sends the question to Brainblox on `localhost:8000` and prints the answer in chat. The last four questions and answers are sent along, so follow-ups work. |
+| `/tx` | Look at a block, type `/tx`: it says which byte of the model the block is (byte number, chunk, piece) and gives a link to the Solana Edgenet transaction that holds that piece. |
 
-It talks only to your own computer. Nothing is sent anywhere else.
+`/ask` talks only to your own computer. `/tx` works offline: the 25,746 transaction ids of the Lite model ship inside
+the mod (`mod/src/main/resources/brainblox/lite.txt`, from Brainblox's `txs-lite.json`); only opening the link needs the
+internet. The build checks that this list belongs to the same model file (same sha256).
 
 ## Build it yourself
 
@@ -95,7 +101,7 @@ hundreds of random bytes whether the block at that byte's place is the right one
 | `tools/nbt.py` | A small NBT writer |
 | `tools/verify.py` | Reads the world back and checks it against the model |
 | `tools/server_checks.py` | Commands that check the world from inside a Minecraft server |
-| `mod/` | Brainblox Chat, the `/ask` mod |
+| `mod/` | Brainblox Chat, the `/ask` and `/tx` mod |
 | `install.sh`, `install.ps1` | The one-command installers |
 | `world-template/icon.png` | The world's icon in the world list |
 | `docs/` | How it works, release notes |

@@ -23,9 +23,18 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.HoverEvent;
+import net.minecraft.network.chat.Style;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 
 /**
+ * /tx tells you which byte of the model the block you look at is, and gives a link to the Solana Edgenet
+ * transaction that holds it (the transactions of the Lite model ship inside the mod, in brainblox/lite.txt).
+ *
  * /ask &lt;question&gt; sends the question to Brainblox running on this computer (serve.mjs on localhost:8000,
  * started by the Brainblox installer) and prints the AI's answer in chat. Nothing leaves the computer.
  * The last few questions and answers are sent along, so follow-up questions work.
@@ -46,6 +55,59 @@ public class BrainbloxChat implements ClientModInitializer {
                     ask(StringArgumentType.getString(ctx, "question"));
                     return 1;
                 }))));
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registry) -> dispatcher.register(
+            literal("tx").executes(ctx -> { tx(); return 1; })));
+    }
+
+    // ---------- /tx ----------
+    static final int W = 320, H = 288, GAP = 6, CHUNK = W * H;
+    static final String EXPLORER = "https://explorer.solana.com/tx/%s?cluster=edgenet";
+    static long size; static int pieceSize, cols; static String[] txs;
+
+    static synchronized boolean loadTxs() {
+        if (txs != null) return true;
+        try (var in = BrainbloxChat.class.getResourceAsStream("/brainblox/lite.txt");
+             var r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+            r.readLine();                                            // comment line
+            String[] head = r.readLine().trim().split(" ");
+            size = Long.parseLong(head[0]); pieceSize = Integer.parseInt(head[2]); cols = Integer.parseInt(head[3]);
+            txs = r.lines().map(String::trim).filter(l -> !l.isEmpty()).toArray(String[]::new);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** The byte of the model at world column (x, z), or -1 on a path or outside the model. Same layout as gguf2world.py. */
+    static long byteAt(int x, int z) {
+        if (x < GAP || z < GAP) return -1;
+        int cx = (x - GAP) / (W + GAP), lx = (x - GAP) % (W + GAP), cz = (z - GAP) / (H + GAP), lz = (z - GAP) % (H + GAP);
+        if (cx >= cols || lx >= W || lz >= H) return -1;
+        long k = (long) (cz * cols + cx) * CHUNK + (long) lz * W + lx;
+        return k < size ? k : -1;
+    }
+
+    static void tx() {
+        Minecraft mc = Minecraft.getInstance();
+        if (!loadTxs()) { say(Component.literal("Could not read the transaction list in the mod.").withStyle(ChatFormatting.RED)); return; }
+        HitResult hit = mc.hitResult;
+        if (!(hit instanceof BlockHitResult bh) || hit.getType() != HitResult.Type.BLOCK) {
+            say(Component.literal("Look at a block, then type /tx.").withStyle(ChatFormatting.GRAY)); return;
+        }
+        BlockPos p = bh.getBlockPos();
+        long k = byteAt(p.getX(), p.getZ());
+        if (k < 0) { say(Component.literal("That is a path, not a byte of the model.").withStyle(ChatFormatting.GRAY)); return; }
+        int piece = (int) (k / pieceSize);
+        String id = piece < txs.length ? txs[piece] : null;
+        String chunk = String.format("%,d", k / CHUNK + 1);
+        say(Component.literal(String.format("Byte #%,d", k)).withStyle(ChatFormatting.YELLOW)
+            .append(Component.literal(String.format(" · chunk %s · piece %,d of %,d", chunk, piece + 1, txs.length)).withStyle(ChatFormatting.GRAY)));
+        if (id == null) return;
+        String url = String.format(EXPLORER, id);
+        say(Component.literal("tx " + id.substring(0, 10) + "…" + id.substring(id.length() - 8) + "  ").withStyle(ChatFormatting.WHITE)
+            .append(Component.literal("[open on the explorer]").withStyle(Style.EMPTY.withColor(ChatFormatting.AQUA).withUnderlined(true)
+                .withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, url))
+                .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal(url))))));
     }
 
     static void say(Component c) {

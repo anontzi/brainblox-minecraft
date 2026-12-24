@@ -3,7 +3,7 @@
   "id": "brainblox-chat",
   "version": "${version}",
   "name": "Brainblox Chat",
-  "description": "Adds /ask: talk to the AI that the Brainblox world is built from. The AI runs on your own computer through Brainblox.",
+  "description": "Adds /ask, to talk to the AI the Brainblox world is built from (it runs on your own computer through Brainblox), and /tx, which shows the Solana Edgenet transaction that holds the block you look at.",
   "authors": ["Brainblox"],
   "contact": { "homepage": "https://brainblox.world", "sources": "https://github.com/anontzi/brainblox-minecraft" },
   "license": "MIT",
