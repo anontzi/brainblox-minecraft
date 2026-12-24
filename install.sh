@@ -20,6 +20,10 @@ case "$(uname)" in
 esac
 [ -f "$MC/launcher_profiles.json" ] || die "Minecraft Java was not found. Install it from minecraft.net, open the launcher once, then run this again."
 command -v node >/dev/null || die "Brainblox needs Node.js 20 or newer for the AI: https://nodejs.org (then run this again)."
+# The launcher rewrites its profile list when it closes, so it must be closed while we add ours.
+if pgrep -f "Minecraft.app/Contents/MacOS/launcher" >/dev/null 2>&1 || pgrep -x minecraft-launcher >/dev/null 2>&1; then
+  die "Please quit the Minecraft launcher first (Cmd+Q), then run this again."
+fi
 GAME="$MC/brainblox"
 mkdir -p "$GAME/saves" "$GAME/mods"
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT

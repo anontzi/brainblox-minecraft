@@ -19,7 +19,8 @@ curl -fsSL https://raw.githubusercontent.com/anontzi/brainblox-minecraft/main/in
 irm https://raw.githubusercontent.com/anontzi/brainblox-minecraft/main/install.ps1 | iex
 ```
 
-What you need first: Minecraft: Java Edition (open the launcher once), and [Node.js](https://nodejs.org) 20 or newer
+What you need first: Minecraft: Java Edition (open the launcher once, then quit it: the command refuses to run while
+the launcher is open, because the launcher rewrites its profile list when it closes), and [Node.js](https://nodejs.org) 20 or newer
 for the AI. On a Mac, the AI also uses `llama.cpp` (the command installs it with Homebrew if you have it).
 
 What the command does:

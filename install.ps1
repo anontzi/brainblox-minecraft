@@ -12,6 +12,8 @@ function Say($m) { Write-Host "==> $m" -ForegroundColor Magenta }
 $Mc = Join-Path $env:APPDATA '.minecraft'
 if (-not (Test-Path (Join-Path $Mc 'launcher_profiles.json'))) { throw 'Minecraft Java was not found. Install it from minecraft.net, open the launcher once, then run this again.' }
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Brainblox needs Node.js 20 or newer for the AI: https://nodejs.org (then run this again).' }
+# The launcher rewrites its profile list when it closes, so it must be closed while we add ours.
+if (Get-Process -Name 'MinecraftLauncher','Minecraft' -ErrorAction SilentlyContinue) { throw 'Please close the Minecraft launcher first, then run this again.' }
 $Game = Join-Path $Mc 'brainblox'
 New-Item -ItemType Directory -Force (Join-Path $Game 'saves'), (Join-Path $Game 'mods') | Out-Null
 $Tmp = New-Item -ItemType Directory -Force (Join-Path $env:TEMP "brainblox-$(Get-Random)")
