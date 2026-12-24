@@ -8,7 +8,7 @@ curl -fsSL https://raw.githubusercontent.com/anontzi/brainblox-minecraft/main/in
 ```
 irm https://raw.githubusercontent.com/anontzi/brainblox-minecraft/main/install.ps1 | iex
 ```
-Then open the launcher, pick the **Brainblox** profile, and play **Brainblox Lite**. Type `/ask what is this world?` in chat, or look at a block and type `/tx` to get the Solana Edgenet transaction that holds it.
+Quit the Minecraft launcher before you run it. Then open the launcher, go to Minecraft: Java Edition, pick the **Brainblox** profile, and play **Brainblox Lite**. Step by step, with fixes for common snags: [docs/player-guide.md](https://github.com/anontzi/brainblox-minecraft/blob/main/docs/player-guide.md). Type `/ask what is this world?` in chat, or look at a block and type `/tx` to get the Solana Edgenet transaction that holds it.
 
 | File | What it is |
 |---|---|

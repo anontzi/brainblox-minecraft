@@ -10,6 +10,9 @@ from inside Minecraft. The AI runs on your own computer, with no server and no a
 
 ## Install (one command)
 
+New to Minecraft, or stuck? **[The step-by-step player guide](docs/player-guide.md)** covers buying and setting up
+Minecraft, the installer, picking the profile, the Mac launcher bug, and playing offline.
+
 **macOS and Linux**, in Terminal:
 ```
 curl -fsSL https://raw.githubusercontent.com/anontzi/brainblox-minecraft/main/install.sh | bash
@@ -107,7 +110,7 @@ hundreds of random bytes whether the block at that byte's place is the right one
 | `mod/` | Brainblox Chat, the `/ask` and `/tx` mod |
 | `install.sh`, `install.ps1` | The one-command installers |
 | `world-template/icon.png` | The world's icon in the world list |
-| `docs/` | How it works, release notes |
+| `docs/` | The player guide, how it works, release notes |
 
 ## License
 
