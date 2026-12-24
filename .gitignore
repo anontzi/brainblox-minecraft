@@ -1,0 +1,6 @@
+*.gguf
+Brainblox */
+*.zip
+mod/build/
+mod/.gradle/
+__pycache__/

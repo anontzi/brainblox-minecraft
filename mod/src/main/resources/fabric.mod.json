@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "brainblox-chat",
+  "version": "${version}",
+  "name": "Brainblox Chat",
+  "description": "Adds /ask: talk to the AI that the Brainblox world is built from. The AI runs on your own computer through Brainblox.",
+  "authors": ["Brainblox"],
+  "contact": { "homepage": "https://brainblox.world", "sources": "https://github.com/anontzi/brainblox-minecraft" },
+  "license": "MIT",
+  "icon": "assets/brainblox-chat/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["world.brainblox.chat.BrainbloxChat"] },
+  "depends": { "fabricloader": ">=0.16.0", "fabric-api": "*", "minecraft": "1.21.4", "java": ">=21" }
+}
