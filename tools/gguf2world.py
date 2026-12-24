@@ -142,7 +142,9 @@ def level_dat(name, spawn):
         'LevelName': name, 'GameType': Int(1), 'Difficulty': Byte(0), 'hardcore': Byte(0), 'allowCommands': Byte(1),
         'initialized': Byte(1), 'SpawnX': Int(spawn[0]), 'SpawnY': Int(spawn[1]), 'SpawnZ': Int(spawn[2]),
         'DayTime': Long(6000), 'Time': Long(6000), 'LastPlayed': Long(int(time.time() * 1000)), 'raining': Byte(0), 'thundering': Byte(0),
-        'clearWeatherTime': Int(1_000_000), 'GameRules': rules, 'DataPacks': {'Enabled': List(8, ['vanilla']), 'Disabled': List(8)},
+        'clearWeatherTime': Int(1_000_000), 'GameRules': rules,
+        'DragonFight': {'NeedsStateScanning': Byte(1), 'DragonKilled': Byte(0), 'PreviouslyKilled': Byte(0)},
+        'DataPacks': {'Enabled': List(8, ['vanilla']), 'Disabled': List(8)},
         'WorldGenSettings': {'seed': Long(0), 'generate_features': Byte(0), 'bonus_chest': Byte(0), 'dimensions': {
             # outside the model the world is empty: a flat world with no layers
             'minecraft:overworld': {'type': 'minecraft:overworld', 'generator': {'type': 'minecraft:flat', 'settings': {

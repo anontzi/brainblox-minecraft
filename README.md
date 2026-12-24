@@ -84,8 +84,9 @@ python3 tools/verify.py SmolLM2-135M-Instruct-Q4_K_M.gguf "Brainblox Lite" --png
 test). `verify.py` reads the world back with an independent NBT reader and checks random bytes against the model; with
 `--png` it draws chunk 1 from above.
 
-The build also opens the world in a real Minecraft 1.21.4 server with `--forceUpgrade`, which reads every chunk, and
-fails if the server reports any problem. The mod is built with Gradle (`cd mod && gradle build`, Java 21).
+The build also opens the world in a real Minecraft 1.21.4 server, force-loads areas of it, and asks the server for
+hundreds of random bytes whether the block at that byte's place is the right one (`tools/server_checks.py`, with
+`execute if block`). It fails if any check fails or the server logs an error. The mod is built with Gradle (`cd mod && gradle build`, Java 21).
 
 | Path | What it is |
 |---|---|
@@ -93,6 +94,7 @@ fails if the server reports any problem. The mod is built with Gradle (`cd mod &
 | `tools/palette.py` | Byte → colour → block, and column height |
 | `tools/nbt.py` | A small NBT writer |
 | `tools/verify.py` | Reads the world back and checks it against the model |
+| `tools/server_checks.py` | Commands that check the world from inside a Minecraft server |
 | `mod/` | Brainblox Chat, the `/ask` mod |
 | `install.sh`, `install.ps1` | The one-command installers |
 | `world-template/icon.png` | The world's icon in the world list |

@@ -44,4 +44,6 @@ with no layers, so nothing else appears.
 
 `tools/verify.py` parses the region files with nbtlib (not with the writer's own code), picks random bytes of the model,
 and checks the four blocks above the floor at each byte's place: the byte's block up to its height, then air. The build
-does this for 20,000 bytes and also loads every chunk in a real Minecraft server.
+does this for 20,000 bytes. Then it starts a real Minecraft 1.21.4 server on the world, force-loads seven areas
+(chunk 1 and six random ones), and runs `execute if block` for random bytes in them: the top block of each column must be
+the byte's block and the block above it air. `tools/server_checks.py` writes these commands.
