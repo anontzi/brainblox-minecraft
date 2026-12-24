@@ -137,7 +137,8 @@ def level_dat(name, spawn):
              'spawnRadius': '0', 'announceAdvancements': 'false'}
     data = {
         'DataVersion': Int(DATA_VERSION),
-        'version': {'Id': Int(DATA_VERSION), 'Name': VERSION_NAME, 'Series': 'main', 'Snapshot': Byte(0)},
+        'version': Int(19133),          # the Anvil storage version
+        'Version': {'Id': Int(DATA_VERSION), 'Name': VERSION_NAME, 'Series': 'main', 'Snapshot': Byte(0)},
         'LevelName': name, 'GameType': Int(1), 'Difficulty': Byte(0), 'hardcore': Byte(0), 'allowCommands': Byte(1),
         'initialized': Byte(1), 'SpawnX': Int(spawn[0]), 'SpawnY': Int(spawn[1]), 'SpawnZ': Int(spawn[2]),
         'DayTime': Long(6000), 'Time': Long(6000), 'LastPlayed': Long(int(time.time() * 1000)), 'raining': Byte(0), 'thundering': Byte(0),
