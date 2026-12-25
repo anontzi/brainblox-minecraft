@@ -5,6 +5,10 @@ A Minecraft Java world built from the bytes of a real AI model: **one block = on
 Lite world in [Brainblox](https://brainblox.world). With the small Brainblox Chat mod you can also talk to the AI
 from inside Minecraft. The AI runs on your own computer, with no server and no account.
 
+![Minecraft Java with the Brainblox Lite map: /tx on a block shows byte 26,586, piece 7 of 25,746 and its Edgenet transaction](docs/img/minecraft-tx.jpg)
+
+*Standing on the Lite map in Minecraft Java. `/tx` on the block you look at shows its byte, its piece and the Solana Edgenet transaction it came from.*
+
 > Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
 > You need your own copy of Minecraft: Java Edition.
 
